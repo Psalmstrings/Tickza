@@ -137,7 +137,7 @@ export default function CreateEventPage() {
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const { data } = await api.post('/upload/image', fd);
+      const { data } = await api.post('/upload/image', fd, { timeout: 60000 });
       const url = data.data?.url || data.url;
       if (url) {
         if (type === 'cover') setCoverImageUrl(url);

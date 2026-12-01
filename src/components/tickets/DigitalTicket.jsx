@@ -1,7 +1,7 @@
 import React from 'react';
 import { Calendar, MapPin, QrCode, ArrowLeft, Send, DollarSign, Share2, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import TickzaLogo from '../ui/TickzaLogo.jsx';
-import { resolveEventCoverImage } from '../../lib/imageHelper.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 
 export default function DigitalTicket({
   ticket,
@@ -108,24 +108,46 @@ export default function DigitalTicket({
           style={{
             position: 'relative',
             height: '140px',
-            background: `linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%), url(${imageUrl}) center/cover no-repeat`,
+            backgroundColor: '#0B1126',
             padding: '16px 20px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
             color: '#FFFFFF',
+            overflow: 'hidden',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+          <img
+            src={imageUrl}
+            alt={title}
+            onError={handleImageFallback}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              zIndex: 0,
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(11,17,38,0.22) 0%, rgba(11,17,38,0.82) 100%)',
+              zIndex: 1,
+            }}
+          />
+          <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
             <ShieldCheck size={16} color="#4ADE80" />
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#4ADE80', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Verified Authentic Ticket
             </span>
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.2 }}>
+          <h2 style={{ position: 'relative', zIndex: 2, fontSize: '20px', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.2 }}>
             {title}
           </h2>
-          <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.9)', margin: '4px 0 0' }}>
+          <p style={{ position: 'relative', zIndex: 2, fontSize: '13px', color: 'rgba(255, 255, 255, 0.9)', margin: '4px 0 0' }}>
             {venue} {address ? `• ${address}` : ''}
           </p>
         </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Calendar, MapPin, QrCode, ArrowRight, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { resolveEventCoverImage } from '../../lib/imageHelper.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 
 const STATUS_CONFIG = {
   SOLD: { label: 'Valid / Active', bg: '#ECFDF5', color: '#059669', border: '#A7F3D0' },
@@ -97,15 +97,37 @@ export default function TicketCard({
         style={{
           position: 'relative',
           height: variant === 'digital' ? '140px' : '100px',
-          background: `linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.75) 100%), url(${imageUrl}) center/cover no-repeat`,
+          backgroundColor: '#0B1126',
           padding: '16px 20px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           color: '#FFFFFF',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <img
+          src={imageUrl}
+          alt={title}
+          onError={handleImageFallback}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(11,17,38,0.28) 0%, rgba(11,17,38,0.78) 100%)',
+            zIndex: 1,
+          }}
+        />
+        <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <span
             style={{
               fontSize: '11px',
@@ -136,7 +158,7 @@ export default function TicketCard({
           </span>
         </div>
 
-        <div>
+        <div style={{ position: 'relative', zIndex: 2 }}>
           <h3
             style={{
               fontSize: variant === 'digital' ? '20px' : '17px',

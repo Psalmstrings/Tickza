@@ -99,17 +99,22 @@ export default function OrganizerEditEventPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const prevUrl = form.coverImageUrl;
+    const tempBlob = URL.createObjectURL(file);
     setUploadingImage(true);
     setErrorMsg('');
+    setForm((prev) => ({ ...prev, coverImageUrl: tempBlob }));
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const { data } = await api.post('/upload/image', fd);
+      const { data } = await api.post('/upload/image', fd, { timeout: 60000 });
       const resolvedUrl = data.data?.url || data.url;
-      setForm((prev) => ({ ...prev, coverImageUrl: resolvedUrl }));
+      setForm((prev) => ({ ...prev, coverImageUrl: resolvedUrl || prevUrl }));
     } catch (err) {
+      setForm((prev) => ({ ...prev, coverImageUrl: prevUrl }));
       setErrorMsg(err.response?.data?.message || 'Image upload failed. You can paste a direct URL.');
     } finally {
+      try { URL.revokeObjectURL(tempBlob); } catch {}
       setUploadingImage(false);
     }
   };
@@ -117,6 +122,10 @@ export default function OrganizerEditEventPage() {
   // Submit update
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (uploadingImage) {
+      setErrorMsg('Please wait for your cover image upload to complete before saving.');
+      return;
+    }
     if (!form.title.trim()) {
       setErrorMsg('Event title is required.');
       return;
@@ -215,10 +224,10 @@ export default function OrganizerEditEventPage() {
           </a>
           <button
             onClick={handleSubmit}
-            disabled={saving}
+            disabled={saving || uploadingImage}
             className="org-btn org-btn-primary"
           >
-            <Save size={14} /> {saving ? 'Saving Changes…' : 'Save Changes'}
+            <Save size={14} /> {saving ? 'Saving Changes…' : uploadingImage ? 'Uploading Image…' : 'Save Changes'}
           </button>
         </div>
       </div>
@@ -504,7 +513,7 @@ export default function OrganizerEditEventPage() {
                 type="file"
                 ref={fileInputRef}
                 style={{ display: 'none' }}
-                accept="image/png,image/jpeg,image/webp"
+                accept="image/*"
                 onChange={handleImageFileChange}
               />
 

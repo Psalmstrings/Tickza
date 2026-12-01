@@ -29,6 +29,7 @@ import api from '../../lib/axios.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import TickzaLogo from '../../components/ui/TickzaLogo.jsx';
 import { appendRedirectToPath } from '../../lib/redirectHelper.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 
 const STATUS_THEMES = {
   VALID: {
@@ -514,15 +515,32 @@ export default function CheckInVerifyPage() {
                         border: '1px solid #E2E8F0',
                         borderRadius: '14px',
                         padding: '14px 16px',
+                        display: 'flex',
+                        gap: '12px',
+                        alignItems: 'center',
                       }}
                     >
-                      <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
-                        Event
-                      </div>
-                      <div style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A', marginBottom: '8px' }}>
-                        {event.title}
-                      </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '13px', color: '#475569' }}>
+                      <img
+                        src={resolveEventCoverImage(event)}
+                        onError={handleImageFallback}
+                        alt={event.title || 'Event'}
+                        style={{
+                          width: '68px',
+                          height: '68px',
+                          borderRadius: '10px',
+                          objectFit: 'cover',
+                          flexShrink: 0,
+                          border: '1px solid #E2E8F0',
+                        }}
+                      />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+                          Event
+                        </div>
+                        <div style={{ fontSize: '16px', fontWeight: 800, color: '#0F172A', marginBottom: '8px' }}>
+                          {event.title}
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '13px', color: '#475569' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                           <Calendar size={14} color="#2457FF" />
                           <span>{formatEventDate(event.startDate, event.startTime)}</span>
@@ -536,6 +554,7 @@ export default function CheckInVerifyPage() {
                             </span>
                           </div>
                         )}
+                        </div>
                       </div>
                     </div>
                   )}

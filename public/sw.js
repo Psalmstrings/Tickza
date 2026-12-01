@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tickza-pwa-v1';
+const CACHE_VERSION = 'tickza-pwa-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 const PRECACHE_ASSETS = [

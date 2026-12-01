@@ -183,15 +183,37 @@ export default function TicketDetailPage() {
             style={{
               position: 'relative',
               height: '160px',
-              background: `linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%), url(${imageUrl}) center/cover no-repeat`,
+              backgroundColor: '#0B1126',
               padding: '20px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
               color: '#FFFFFF',
+              overflow: 'hidden',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <img
+              src={imageUrl}
+              alt={title}
+              onError={handleImageFallback}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                zIndex: 0,
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(11,17,38,0.28) 0%, rgba(11,17,38,0.82) 100%)',
+                zIndex: 1,
+              }}
+            />
+            <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span
                 style={{
                   fontSize: '11px',
@@ -208,7 +230,7 @@ export default function TicketDetailPage() {
               <StatusBadge status={ticket.status} />
             </div>
 
-            <div>
+            <div style={{ position: 'relative', zIndex: 2 }}>
               <h1 style={{ fontSize: '22px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 4px 0' }}>
                 {title}
               </h1>
