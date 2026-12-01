@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, QrCode, Check, X, AlertCircle, RotateCcw, ShieldCheck } from 'lucide-react';
 import api from '../../lib/axios.js';
@@ -10,9 +10,11 @@ export default function QRScannerPage() {
   const [qrInput, setQrInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null); // { status: 'VALID'|'INVALID'|'USED', ticket, event, message }
+  const validatingRef = useRef(false);
 
   const executeValidation = async (token) => {
-    if (!token || !token.trim()) return;
+    if (!token || !token.trim() || validatingRef.current) return;
+    validatingRef.current = true;
     setLoading(true);
     setResult(null);
 
@@ -37,12 +39,13 @@ export default function QRScannerPage() {
         message: msg,
       });
     } finally {
+      validatingRef.current = false;
       setLoading(false);
     }
   };
 
   const handleCameraScan = (decodedText) => {
-    if (!loading && decodedText) {
+    if (!validatingRef.current && decodedText) {
       setQrInput(decodedText);
       executeValidation(decodedText);
     }
@@ -80,7 +83,11 @@ export default function QRScannerPage() {
         <div style={{ padding: '20px 16px', maxWidth: '480px', margin: '0 auto' }}>
           {/* Camera Scanner Card */}
           <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '24px 20px', textAlign: 'center', marginBottom: '16px', boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)' }}>
-            <CameraQRScanner onScan={handleCameraScan} />
+            <CameraQRScanner
+              onScan={handleCameraScan}
+              paused={loading || Boolean(result)}
+              autoStart={true}
+            />
           </div>
 
           {/* Validation Result Box */}

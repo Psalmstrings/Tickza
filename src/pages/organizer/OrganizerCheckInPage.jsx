@@ -24,6 +24,9 @@ export default function OrganizerCheckInPage() {
 
   // Mobile segmented tab: 'scanner' | 'manifest' | 'feed'
   const [activeTab, setActiveTab] = useState('scanner');
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth <= 960 : false)
+  );
 
   const [qrInput, setQrInput] = useState('');
   const [validating, setValidating] = useState(false);
@@ -34,6 +37,16 @@ export default function OrganizerCheckInPage() {
   const inputRef = useRef(null);
   const resultRef = useRef(null);
   const autoResetTimerRef = useRef(null);
+  const validatingRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 960px)');
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // Play audio chime
   const playChime = useCallback((status) => {
@@ -112,6 +125,7 @@ export default function OrganizerCheckInPage() {
 
   // Handle Scan / Manual Validation
   const executeValidate = async (tokenOverride) => {
+    if (validatingRef.current) return;
     const raw = (tokenOverride !== undefined ? tokenOverride : qrInput).trim();
     if (!raw) {
       if (toast?.error) toast.error('Please enter or paste a Ticket ID or token.');
@@ -123,6 +137,7 @@ export default function OrganizerCheckInPage() {
       autoResetTimerRef.current = null;
     }
 
+    validatingRef.current = true;
     setValidating(true);
     setScanResult(null);
 
@@ -185,6 +200,7 @@ export default function OrganizerCheckInPage() {
         resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 50);
     } finally {
+      validatingRef.current = false;
       setValidating(false);
     }
   };
@@ -195,7 +211,7 @@ export default function OrganizerCheckInPage() {
   };
 
   const handleCameraScan = (decodedText) => {
-    if (!validating && decodedText) {
+    if (!validatingRef.current && decodedText) {
       // In mobile gate scanning, switch to scanner tab if not already active
       setActiveTab('scanner');
       setQrInput(decodedText);
@@ -371,7 +387,7 @@ export default function OrganizerCheckInPage() {
         <div
           className="org-checkin-card"
           style={{
-            display: (typeof window !== 'undefined' && window.innerWidth <= 960 && activeTab !== 'scanner') ? 'none' : 'block',
+            display: isMobileViewport && activeTab !== 'scanner' ? 'none' : 'block',
           }}
         >
           <div style={{ textAlign: 'center', marginBottom: 16 }}>
@@ -387,8 +403,9 @@ export default function OrganizerCheckInPage() {
           <div style={{ marginBottom: 18 }}>
             <CameraQRScanner
               onScan={handleCameraScan}
+              active={!isMobileViewport || activeTab === 'scanner'}
               paused={validating || Boolean(scanResult && !liveMode)}
-              autoStart={false}
+              autoStart={true}
             />
           </div>
 
@@ -792,7 +809,7 @@ export default function OrganizerCheckInPage() {
         {/* Right Column / Tabbed Panels: Tiers Breakdown & Live Activity Feed */}
         <div
           style={{
-            display: (typeof window !== 'undefined' && window.innerWidth <= 960 && activeTab === 'scanner') ? 'none' : 'flex',
+            display: isMobileViewport && activeTab === 'scanner' ? 'none' : 'flex',
             flexDirection: 'column',
             gap: 18,
           }}
@@ -801,7 +818,7 @@ export default function OrganizerCheckInPage() {
           <div
             className="org-card"
             style={{
-              display: (typeof window !== 'undefined' && window.innerWidth <= 960 && activeTab !== 'manifest') ? 'none' : 'block',
+              display: isMobileViewport && activeTab !== 'manifest' ? 'none' : 'block',
             }}
           >
             <div className="org-card-header" style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0' }}>
@@ -875,7 +892,7 @@ export default function OrganizerCheckInPage() {
           <div
             className="org-card"
             style={{
-              display: (typeof window !== 'undefined' && window.innerWidth <= 960 && activeTab !== 'feed') ? 'none' : 'block',
+              display: isMobileViewport && activeTab !== 'feed' ? 'none' : 'block',
             }}
           >
             <div className="org-card-header" style={{ padding: '16px 20px', borderBottom: '1px solid #E2E8F0' }}>
