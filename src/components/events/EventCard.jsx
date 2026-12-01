@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Calendar, Heart, ArrowRight } from 'lucide-react';
-import { getEventImageUrl, handleImageFallback } from '../../lib/imageHelper.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 
 /**
  * Tickza Signature Event Card
@@ -28,14 +28,7 @@ export default function EventCard({
   const address = event.address || '';
   const category = event.category || 'Event';
 
-  // Extract cover image
-  const rawImage =
-    event.coverImage?.url ||
-    event.bannerImage ||
-    event.coverImageUrl ||
-    (typeof event.coverImage === 'string' ? event.coverImage : '') ||
-    'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80';
-  const imageUrl = getEventImageUrl(rawImage);
+  const imageUrl = resolveEventCoverImage(event);
 
   // Parse Date
   const rawDate = event.startDate || event.date;
@@ -322,7 +315,7 @@ export default function EventCard({
               style={{
                 fontSize: '14px',
                 fontWeight: 700,
-                color: priceDisplay === 'FREE' ? '#16A34A' : 'var(--color-primary, #FF5A5F)',
+                color: priceDisplay === 'FREE' ? '#16A34A' : 'var(--brand-primary, #2457FF)',
               }}
             >
               {priceDisplay}
@@ -331,22 +324,23 @@ export default function EventCard({
         )}
 
         <button
-          className="btn-outline"
+          className="btn-accent"
           style={{
-            padding: '6px 14px',
-            fontSize: '13px',
-            borderRadius: '6px',
+            padding: '7px 14px',
+            fontSize: '12.5px',
+            fontWeight: 700,
+            borderRadius: '8px',
             marginLeft: 'auto',
-            color: isFreeEvent ? '#16A34A' : 'var(--color-primary, #FF5A5F)',
-            borderColor: isFreeEvent ? '#BBF7D0' : 'var(--color-primary, #FF5A5F)',
-            backgroundColor: isFreeEvent ? '#F0FDF4' : 'transparent',
+            color: '#FFFFFF',
+            backgroundColor: isFreeEvent ? '#16A34A' : 'var(--brand-cta, #FF6B2B)',
+            boxShadow: isFreeEvent ? '0 3px 10px rgba(22, 163, 74, 0.25)' : '0 3px 10px rgba(255, 107, 43, 0.28)',
           }}
           onClick={(e) => {
             e.stopPropagation();
             navigate(`/events/${id}`);
           }}
         >
-          {isFreeEvent ? 'Get Free Pass' : 'See Tickets'} <ArrowRight size={13} />
+          {isFreeEvent ? 'Get Free Pass' : 'Get Tickets'} <ArrowRight size={13} />
         </button>
       </div>
     </div>

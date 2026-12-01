@@ -5,6 +5,7 @@ import TickzaSpinner from '../../components/ui/TickzaSpinner.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
 import api from '../../lib/axios.js';
+import { getEventImageUrl, handleImageFallback } from '../../lib/imageHelper.js';
 import {
   ChevronLeft,
   ChevronRight,
@@ -127,20 +128,31 @@ export default function CreateEventPage() {
   // Image upload through server API
   const handleUploadImage = async (file, type) => {
     if (!file) return;
-    if (type === 'cover') setUploadingCover(true);
+    let tempObjectUrl = '';
+    if (type === 'cover') {
+      setUploadingCover(true);
+      tempObjectUrl = URL.createObjectURL(file);
+      setCoverImageUrl(tempObjectUrl);
+    }
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const { data } = await api.post('/upload/image', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      const { data } = await api.post('/upload/image', fd);
       const url = data.data?.url || data.url;
-      if (type === 'cover') setCoverImageUrl(url);
-      else setSeatMapUrl(url);
+      if (url) {
+        if (type === 'cover') setCoverImageUrl(url);
+        else setSeatMapUrl(url);
+      }
       toast.success('Image uploaded successfully!');
     } catch (err) {
-      toast.error('Upload failed. You can provide a direct image URL or use fallback.');
+      if (type === 'cover' && tempObjectUrl) {
+        setCoverImageUrl('');
+      }
+      toast.error(err.response?.data?.message || 'Upload failed. Please try another image or paste an image URL.');
     } finally {
+      if (tempObjectUrl) {
+        try { URL.revokeObjectURL(tempObjectUrl); } catch {}
+      }
       if (type === 'cover') setUploadingCover(false);
     }
   };
@@ -161,6 +173,9 @@ export default function CreateEventPage() {
         if (ticketTypes.some((t) => !t.name.trim())) return 'All ticket tiers require a name.';
         if (ticketTypes.some((t) => Number(t.quantity) <= 0)) return 'Quantity must be at least 1.';
       }
+    }
+    if (currentStep === 2 && uploadingCover) {
+      return 'Please wait for your event banner image upload to finish.';
     }
     return '';
   };
@@ -183,9 +198,14 @@ export default function CreateEventPage() {
 
   // Publish Event
   const handlePublish = async (status = 'PUBLISHED') => {
+    if (uploadingCover) {
+      toast.error('Please wait for your cover image upload to complete.');
+      return;
+    }
     setSubmitting(true);
     setError('');
     try {
+      const cleanCoverUrl = coverImageUrl && !coverImageUrl.startsWith('blob:') ? coverImageUrl.trim() : '';
       const payload = {
         ...form,
         admissionType,
@@ -193,7 +213,7 @@ export default function CreateEventPage() {
         registrationCapacity: admissionType === 'FREE' ? (Number(registrationCapacity) || 500) : undefined,
         registrationStartDate: admissionType === 'FREE' && registrationStartDate ? registrationStartDate : undefined,
         registrationEndDate: admissionType === 'FREE' && registrationEndDate ? registrationEndDate : undefined,
-        coverImageUrl: coverImageUrl || 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&auto=format&fit=crop&q=80',
+        coverImageUrl: cleanCoverUrl,
         seatMapUrl: seatMapUrl || null,
         ticketTypes: admissionType === 'FREE'
           ? [
@@ -804,20 +824,22 @@ export default function CreateEventPage() {
                 >
                   {coverImageUrl ? (
                     <div>
-                      <img src={coverImageUrl} alt="Banner Preview" style={{ width: '100%', maxHeight: '200px', objectFit: 'cover', borderRadius: '8px' }} />
-                      <p style={{ marginTop: '10px', fontSize: '12px', color: '#026CDF', fontWeight: 600 }}>Click to replace banner image</p>
+                      <img src={getEventImageUrl(coverImageUrl)} onError={handleImageFallback} alt="Banner Preview" style={{ width: '100%', maxHeight: '200px', objectFit: 'cover', borderRadius: '8px' }} />
+                      <p style={{ marginTop: '10px', fontSize: '12px', color: 'var(--brand-primary, #2457FF)', fontWeight: 600 }}>
+                        {uploadingCover ? 'Uploading image…' : 'Click to replace banner image'}
+                      </p>
                     </div>
                   ) : (
                     <div>
                       {uploadingCover ? (
-                        <TickzaSpinner size="md" message="Uploading to Cloudinary..." />
+                        <TickzaSpinner size="md" message="Uploading image..." />
                       ) : (
                         <>
-                          <Upload size={32} color="#026CDF" style={{ marginBottom: '8px' }} />
-                          <p style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: 700, color: '#1F1F1F' }}>
+                          <Upload size={32} color="var(--brand-primary, #2457FF)" style={{ marginBottom: '8px' }} />
+                          <p style={{ margin: '0 0 4px 0', fontSize: '14px', fontWeight: 700, color: '#0B1126' }}>
                             Upload High-Resolution Artwork
                           </p>
-                          <p style={{ margin: 0, fontSize: '12px', color: '#6B6B6B' }}>
+                          <p style={{ margin: 0, fontSize: '12px', color: '#64748B' }}>
                             Recommended 16:9 ratio (1200×675). JPG, PNG, WEBP.
                           </p>
                         </>
@@ -863,15 +885,16 @@ export default function CreateEventPage() {
           {/* STEP 4: REVIEW & PUBLISH */}
           {currentStep === 3 && (
             <div>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#1F1F1F', margin: '0 0 16px 0' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#0B1126', margin: '0 0 16px 0' }}>
                 Review Event Summary
               </h3>
 
               {/* Preview Card */}
               <div style={{ borderRadius: '14px', border: '1px solid #E5E5E5', overflow: 'hidden', marginBottom: '24px' }}>
                 <img
-                  src={coverImageUrl || 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&auto=format&fit=crop&q=80'}
-                  alt=""
+                  src={getEventImageUrl(coverImageUrl)}
+                  onError={handleImageFallback}
+                  alt={form.title || 'Event Banner'}
                   style={{ width: '100%', height: '180px', objectFit: 'cover' }}
                 />
 

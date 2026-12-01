@@ -3,13 +3,13 @@
 
 /* ── Brand tokens ── */
 :root {
-  --org-bg:           #F8FAFC;
-  --org-sidebar-bg:   #0B1026;
+  --org-bg:           #F6F8FC;
+  --org-sidebar-bg:   #0B1126;
   --org-sidebar-w:    240px;
-  --org-primary:      #4F46E5;
-  --org-primary-h:    #7C3AED;
-  --org-accent:       #22D3EE;
-  --org-heading:      #0B1026;
+  --org-primary:      #2457FF;
+  --org-primary-h:    #1A47E5;
+  --org-accent:       #FF6B2B;
+  --org-heading:      #0B1126;
   --org-text:         #475569;
   --org-text-muted:   #94A3B8;
   --org-card:         #FFFFFF;

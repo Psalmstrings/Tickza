@@ -162,7 +162,7 @@ export default function Header() {
             style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
             aria-label="Tickza Home"
           >
-            <TickzaLogo height={32} color="var(--brand-primary, #FF5A5F)" />
+            <TickzaLogo height={32} variant="light" />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -176,18 +176,18 @@ export default function Header() {
                   style={{
                     fontSize: '14px',
                     fontWeight: isMatch ? 700 : 500,
-                    color: isMatch ? 'var(--brand-primary, #FF5A5F)' : 'var(--text-secondary, #57534E)',
+                    color: isMatch ? 'var(--brand-primary, #2457FF)' : 'var(--text-secondary, #475569)',
                     textDecoration: 'none',
                     padding: '8px 2px',
-                    borderBottom: isMatch ? '2px solid var(--brand-primary, #FF5A5F)' : '2px solid transparent',
+                    borderBottom: isMatch ? '2px solid var(--brand-primary, #2457FF)' : '2px solid transparent',
                     transition: 'all 0.15s ease',
                     whiteSpace: 'nowrap',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.color = 'var(--text-primary, #292524)';
+                    e.currentTarget.style.color = 'var(--text-primary, #0B1126)';
                   }}
                   onMouseLeave={(e) => {
-                    if (!isMatch) e.currentTarget.style.color = 'var(--text-secondary, #57534E)';
+                    if (!isMatch) e.currentTarget.style.color = 'var(--text-secondary, #475569)';
                   }}
                 >
                   {item.label}
@@ -380,7 +380,7 @@ export default function Header() {
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
-                backgroundColor: 'var(--brand-primary, #FF5A5F)',
+                backgroundColor: 'var(--brand-cta, #FF6B2B)',
                 border: 'none',
                 color: '#FFFFFF',
                 display: 'flex',
@@ -406,10 +406,10 @@ export default function Header() {
                 to="/create"
                 style={{
                   fontSize: '13px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: '#FFFFFF',
-                  backgroundColor: 'var(--brand-primary, #FF5A5F)',
-                  border: '1px solid var(--brand-primary, #FF5A5F)',
+                  backgroundColor: 'var(--brand-cta, #FF6B2B)',
+                  border: '1px solid var(--brand-cta, #FF6B2B)',
                   borderRadius: '20px',
                   padding: '6px 14px',
                   textDecoration: 'none',
@@ -417,13 +417,13 @@ export default function Header() {
                   alignItems: 'center',
                   gap: '6px',
                   transition: 'all 0.15s ease',
-                  boxShadow: '0 2px 8px rgba(255, 90, 95, 0.25)',
+                  boxShadow: '0 2px 10px rgba(255, 107, 43, 0.28)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--brand-primary-hover, #E94B50)';
+                  e.currentTarget.style.backgroundColor = 'var(--brand-cta-hover, #EA581A)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--brand-primary, #FF5A5F)';
+                  e.currentTarget.style.backgroundColor = 'var(--brand-cta, #FF6B2B)';
                 }}
               >
                 <PlusCircle size={15} color="#FFFFFF" />
@@ -753,22 +753,22 @@ export default function Header() {
                     padding: '8px 18px',
                     fontSize: '13.5px',
                     fontWeight: 700,
-                    backgroundColor: 'var(--brand-primary, #FF5A5F)',
+                    backgroundColor: 'var(--brand-cta, #FF6B2B)',
                     color: '#FFFFFF',
                     textDecoration: 'none',
                     borderRadius: '8px',
-                    boxShadow: '0 4px 14px rgba(255, 90, 95, 0.28)',
+                    boxShadow: '0 4px 14px rgba(255, 107, 43, 0.28)',
                     transition: 'background-color 0.15s ease, transform 0.15s ease',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--brand-primary-hover, #E94B50)';
+                    e.currentTarget.style.backgroundColor = 'var(--brand-cta-hover, #EA581A)';
                     e.currentTarget.style.transform = 'translateY(-1px)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--brand-primary, #FF5A5F)';
+                    e.currentTarget.style.backgroundColor = 'var(--brand-cta, #FF6B2B)';
                     e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >

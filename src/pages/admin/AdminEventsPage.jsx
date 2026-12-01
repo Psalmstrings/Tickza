@@ -4,6 +4,7 @@ import {
   Trash2, AlertTriangle, Eye, RefreshCw, Filter
 } from 'lucide-react';
 import api from '../../lib/axios.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 
 const STATUS_BADGE = {
   PUBLISHED:        { bg: '#F0FDF4', color: '#16A34A', border: '#DCFCE7', label: 'Published' },
@@ -425,10 +426,11 @@ export default function AdminEventsPage() {
                       {/* Event Title & Cover */}
                       <td style={{ padding: '14px 16px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          {event.coverImage?.url ? (
+                          {event.coverImage?.url || event.coverImageUrl || event.bannerImage ? (
                             <img
-                              src={event.coverImage.url}
-                              alt=""
+                              src={resolveEventCoverImage(event)}
+                              onError={handleImageFallback}
+                              alt={event.title || 'Event Banner'}
                               style={{
                                 width: '48px',
                                 height: '36px',

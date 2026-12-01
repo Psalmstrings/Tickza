@@ -104,9 +104,7 @@ export default function OrganizerEditEventPage() {
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const { data } = await api.post('/upload/image', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      const { data } = await api.post('/upload/image', fd);
       const resolvedUrl = data.data?.url || data.url;
       setForm((prev) => ({ ...prev, coverImageUrl: resolvedUrl }));
     } catch (err) {

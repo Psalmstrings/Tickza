@@ -5,6 +5,7 @@ import TickzaSpinner from '../../components/ui/TickzaSpinner.jsx';
 import StatusBadge from '../../components/ui/StatusBadge.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import api from '../../lib/axios.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 import {
   Calendar,
   Clock,
@@ -142,10 +143,7 @@ export default function MyEventsPage() {
                 ? new Date(ev.startDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
                 : 'Date TBA';
 
-              const imageUrl =
-                ev.coverImage?.url ||
-                ev.bannerImage ||
-                'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80';
+              const imageUrl = resolveEventCoverImage(ev);
 
               return (
                 <div
@@ -166,7 +164,8 @@ export default function MyEventsPage() {
                   <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flex: 1, minWidth: '280px' }}>
                     <img
                       src={imageUrl}
-                      alt=""
+                      onError={handleImageFallback}
+                      alt={ev.title || 'Event Banner'}
                       style={{ width: '70px', height: '70px', borderRadius: '10px', objectFit: 'cover', flexShrink: 0 }}
                     />
                     <div>

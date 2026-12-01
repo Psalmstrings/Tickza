@@ -116,14 +116,14 @@ export default function HomePage() {
           ========================================================================= */}
       <section
         style={{
-          background: 'linear-gradient(180deg, #FFF4EE 0%, #FFFFFF 100%)',
+          background: 'linear-gradient(180deg, #EEF3FF 0%, #FFFFFF 100%)',
           position: 'relative',
           overflow: 'hidden',
           padding: '48px 0 64px',
-          borderBottom: '1px solid var(--color-border, #E7E5E4)',
+          borderBottom: '1px solid var(--color-border, #E2E8F0)',
         }}
       >
-        {/* Subtle decorative warm accents */}
+        {/* Subtle decorative brand blue & orange accents */}
         <div
           style={{
             position: 'absolute',
@@ -132,7 +132,7 @@ export default function HomePage() {
             width: '520px',
             height: '520px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255, 90, 95, 0.12) 0%, rgba(255, 138, 61, 0.05) 50%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(36, 87, 255, 0.12) 0%, rgba(255, 107, 43, 0.06) 50%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -144,7 +144,7 @@ export default function HomePage() {
             width: '460px',
             height: '460px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255, 138, 61, 0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255, 107, 43, 0.12) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -158,18 +158,18 @@ export default function HomePage() {
                 alignItems: 'center',
                 gap: '8px',
                 backgroundColor: '#FFFFFF',
-                border: '1px solid rgba(255, 90, 95, 0.25)',
-                color: 'var(--color-primary, #FF5A5F)',
+                border: '1px solid rgba(36, 87, 255, 0.22)',
+                color: 'var(--brand-primary, #2457FF)',
                 padding: '6px 16px',
                 borderRadius: '24px',
                 fontSize: '12.5px',
                 fontWeight: 700,
                 letterSpacing: '0.04em',
                 marginBottom: '20px',
-                boxShadow: '0 2px 8px rgba(255, 90, 95, 0.08)',
+                boxShadow: '0 2px 8px rgba(36, 87, 255, 0.08)',
               }}
             >
-              <Sparkles size={14} color="var(--color-secondary, #FF8A3D)" />
+              <Sparkles size={14} color="var(--brand-cta, #FF6B2B)" />
               <span>Nigeria's Live Experiences & Ticketing Platform</span>
             </div>
 
@@ -179,7 +179,7 @@ export default function HomePage() {
                 fontSize: 'clamp(32px, 5.5vw, 56px)',
                 fontWeight: 900,
                 lineHeight: 1.15,
-                color: 'var(--color-text-primary, #292524)',
+                color: 'var(--color-text-primary, #0B1126)',
                 letterSpacing: '-0.03em',
                 marginBottom: '18px',
               }}
@@ -192,7 +192,7 @@ export default function HomePage() {
               style={{
                 fontSize: 'clamp(15px, 2vw, 18px)',
                 lineHeight: 1.55,
-                color: 'var(--color-text-secondary, #57534E)',
+                color: 'var(--color-text-secondary, #475569)',
                 marginBottom: '32px',
                 maxWidth: '680px',
                 margin: '0 auto 32px',
@@ -208,10 +208,10 @@ export default function HomePage() {
                 display: 'flex',
                 alignItems: 'center',
                 backgroundColor: '#FFFFFF',
-                border: '1.5px solid var(--color-border, #E7E5E4)',
+                border: '1.5px solid var(--color-border, #E2E8F0)',
                 borderRadius: '36px',
                 padding: '6px 6px 6px 16px',
-                boxShadow: '0 12px 36px rgba(41, 37, 36, 0.08)',
+                boxShadow: '0 12px 36px rgba(11, 17, 38, 0.08)',
                 maxWidth: '640px',
                 width: '100%',
                 margin: '0 auto 24px',
@@ -219,7 +219,7 @@ export default function HomePage() {
                 gap: '8px',
               }}
             >
-              <Search size={18} color="var(--color-primary, #FF5A5F)" style={{ flexShrink: 0 }} />
+              <Search size={18} color="var(--brand-primary, #2457FF)" style={{ flexShrink: 0 }} />
               <input
                 type="text"
                 placeholder="Search events, artists, venues..."
@@ -231,7 +231,7 @@ export default function HomePage() {
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: 'var(--color-text-primary, #292524)',
+                  color: 'var(--color-text-primary, #0B1126)',
                   fontSize: '14.5px',
                 }}
               />
@@ -242,8 +242,8 @@ export default function HomePage() {
                 onChange={(e) => setSearchCity(e.target.value)}
                 style={{
                   border: 'none',
-                  background: 'var(--color-surface-soft, #FFF4EE)',
-                  color: 'var(--color-text-primary, #292524)',
+                  background: 'var(--surface-soft, #EEF3FF)',
+                  color: 'var(--color-text-primary, #0B1126)',
                   fontSize: '12.5px',
                   fontWeight: 600,
                   padding: '8px 12px',
@@ -264,12 +264,12 @@ export default function HomePage() {
               <button
                 type="submit"
                 style={{
-                  backgroundColor: 'var(--color-primary, #FF5A5F)',
+                  backgroundColor: 'var(--brand-cta, #FF6B2B)',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '24px',
                   padding: '12px 22px',
-                  boxShadow: '0 4px 14px rgba(255, 90, 95, 0.3)',
+                  boxShadow: '0 4px 14px rgba(255, 107, 43, 0.32)',
                   fontSize: '13.5px',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -279,8 +279,8 @@ export default function HomePage() {
                   transition: 'background-color 0.15s ease',
                   flexShrink: 0,
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-primary-hover, #E94B50)')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-primary, #FF5A5F)')}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--brand-cta-hover, #EA581A)')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--brand-cta, #FF6B2B)')}
               >
                 <span>Explore</span>
                 <ArrowRight size={14} />

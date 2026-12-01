@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calendar, MapPin, QrCode, ArrowLeft, Send, DollarSign, Share2, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import TickzaLogo from '../ui/TickzaLogo.jsx';
+import { resolveEventCoverImage } from '../../lib/imageHelper.js';
 
 export default function DigitalTicket({
   ticket,
@@ -29,10 +30,7 @@ export default function DigitalTicket({
   const seat = ticket.seat || 'Open';
   const ticketNumber = ticket.ticketNumber || 'TICK-TZ-000000';
 
-  const imageUrl =
-    event.coverImage?.url ||
-    event.bannerImage ||
-    'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80';
+  const imageUrl = resolveEventCoverImage(event);
 
   return (
     <div

@@ -23,7 +23,7 @@ import {
   ArrowRight,
   Tag,
 } from 'lucide-react';
-import { getEventImageUrl, handleImageFallback } from '../../lib/imageHelper.js';
+import { getEventImageUrl, resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 import { updateEventMeta, resetMeta } from '../../lib/seoHelper.js';
 
 export default function EventDetailPage() {
@@ -277,12 +277,7 @@ export default function EventDetailPage() {
     : 'Date TBA';
   const timeFormatted = event.startTime || (dateObj ? dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '');
 
-  const imageUrl = getEventImageUrl(
-    event.coverImage?.url ||
-    event.bannerImage ||
-    event.coverImageUrl ||
-    (typeof event.coverImage === 'string' ? event.coverImage : '')
-  );
+  const imageUrl = resolveEventCoverImage(event);
 
   const ticketTypes = event.ticketTypes || [];
   const isFreeEvent = event.admissionType === 'FREE' || event.isFree;
@@ -347,7 +342,7 @@ export default function EventDetailPage() {
                       FREE ADMISSION
                     </span>
                   )}
-                  <span style={{ backgroundColor: '#026CDF', color: '#FFFFFF', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', padding: '3px 8px', borderRadius: '4px', letterSpacing: '0.04em' }}>
+                  <span style={{ backgroundColor: '#2457FF', color: '#FFFFFF', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', padding: '3px 8px', borderRadius: '4px', letterSpacing: '0.04em' }}>
                     {event.category || 'Concert'}
                   </span>
                   <StatusBadge status={event.status} />

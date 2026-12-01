@@ -342,13 +342,14 @@ export default function LoginPage() {
                 width: '100%',
                 minHeight: '48px',
                 padding: '12px',
-                backgroundColor: loading ? 'rgba(36, 87, 255, 0.6)' : 'var(--brand-primary, #2457FF)',
+                backgroundColor: loading ? 'rgba(255, 107, 43, 0.65)' : 'var(--brand-cta, #FF6B2B)',
                 border: 'none',
                 borderRadius: '8px',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: '15px',
                 cursor: loading ? 'wait' : 'pointer',
+                boxShadow: '0 4px 14px rgba(255, 107, 43, 0.28)',
                 transition: 'filter 0.15s ease, background-color 0.15s ease',
                 display: 'flex',
                 alignItems: 'center',
@@ -356,10 +357,10 @@ export default function LoginPage() {
                 marginTop: '6px',
               }}
               onMouseEnter={(e) => {
-                if (!loading) e.currentTarget.style.filter = 'brightness(1.12)';
+                if (!loading) e.currentTarget.style.backgroundColor = 'var(--brand-cta-hover, #EA581A)';
               }}
               onMouseLeave={(e) => {
-                if (!loading) e.currentTarget.style.filter = 'brightness(1)';
+                if (!loading) e.currentTarget.style.backgroundColor = 'var(--brand-cta, #FF6B2B)';
               }}
             >
               {loading ? 'Signing in…' : 'Sign In'}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Calendar, MapPin, QrCode, ArrowRight, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { resolveEventCoverImage } from '../../lib/imageHelper.js';
 
 const STATUS_CONFIG = {
   SOLD: { label: 'Valid / Active', bg: '#ECFDF5', color: '#059669', border: '#A7F3D0' },
@@ -56,11 +57,7 @@ export default function TicketCard({
   const ticketNumber = ticket?.ticketNumber || 'TICK-TM-000000';
   const price = ticket?.price !== undefined ? ticket.price : ticketType.price;
 
-  const imageUrl =
-    event.coverImage?.url ||
-    event.bannerImage ||
-    event.coverImageUrl ||
-    'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80';
+  const imageUrl = resolveEventCoverImage(event);
 
   const handleCardClick = () => {
     if (variant === 'selection' && onSelect) {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../../lib/axios.js';
-import { getEventImageUrl, handleImageFallback } from '../../lib/imageHelper.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 import './organizer.css';
 import {
   Calendar, Search, Filter, Plus, ArrowRight,
@@ -98,7 +98,7 @@ function EventDropdown({ ev, onClose, onToggleStatus, onRequestDelete, onCopyLin
 
 function EventCard({ ev, onToggleStatus, onRequestDelete, onCopyLink }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const imageUrl = getEventImageUrl(ev.coverImage);
+  const imageUrl = resolveEventCoverImage(ev);
 
   return (
     <div className="org-card" style={{ overflow: 'visible', position: 'relative' }}>

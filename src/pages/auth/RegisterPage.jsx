@@ -574,14 +574,15 @@ export default function RegisterPage() {
                 padding: '12px',
                 backgroundColor:
                   loading || !acceptedTerms
-                    ? 'rgba(36, 87, 255, 0.45)'
-                    : 'var(--brand-primary, #2457FF)',
+                    ? 'rgba(255, 107, 43, 0.45)'
+                    : 'var(--brand-cta, #FF6B2B)',
                 border: 'none',
                 borderRadius: '8px',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: '15px',
                 cursor: loading || !acceptedTerms ? 'not-allowed' : 'pointer',
+                boxShadow: loading || !acceptedTerms ? 'none' : '0 4px 14px rgba(255, 107, 43, 0.28)',
                 transition: 'filter 0.15s ease, background-color 0.15s ease',
                 display: 'flex',
                 alignItems: 'center',
@@ -589,10 +590,10 @@ export default function RegisterPage() {
                 marginBottom: '16px',
               }}
               onMouseEnter={(e) => {
-                if (!loading && acceptedTerms) e.currentTarget.style.filter = 'brightness(1.12)';
+                if (!loading && acceptedTerms) e.currentTarget.style.backgroundColor = 'var(--brand-cta-hover, #EA581A)';
               }}
               onMouseLeave={(e) => {
-                if (!loading && acceptedTerms) e.currentTarget.style.filter = 'brightness(1)';
+                if (!loading && acceptedTerms) e.currentTarget.style.backgroundColor = 'var(--brand-cta, #FF6B2B)';
               }}
             >
               {loading ? 'Creating Account…' : 'Create Account'}

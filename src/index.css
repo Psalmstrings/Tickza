@@ -6,89 +6,97 @@
 }
 
 :root {
-  /* ===== OFFICIAL TICKZA BRAND DESIGN SYSTEM (Coral Red #FF5A5F & Vibrant Orange #FF8A3D) ===== */
-  --color-primary: #FF5A5F;
-  --color-primary-hover: #E94B50;
-  --color-secondary: #FF8A3D;
-  --color-secondary-hover: #F2762A;
-  --color-surface-soft: #FFF4EE;
+  /* ===== OFFICIAL TICKZA BRAND DESIGN SYSTEM (Navy #0B1126, Royal Blue #2457FF & Attention Orange #FF6B2B) ===== */
+  --color-primary: #2457FF;
+  --color-primary-hover: #1A47E5;
+  --color-cta: #FF6B2B;
+  --color-cta-hover: #EA581A;
+  --color-secondary: #FF6B2B;
+  --color-secondary-hover: #EA581A;
+  --color-surface-soft: #EEF3FF;
   --color-surface: #FFFFFF;
-  --color-text-primary: #292524;
-  --color-text-secondary: #57534E;
-  --color-text-muted: #78716C;
-  --color-border: #E7E5E4;
-  --color-background-neutral: #FAFAF9;
+  --color-text-primary: #0B1126;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-background-neutral: #F6F8FC;
 
-  /* Primary & Accent brand tokens */
-  --brand-primary: #FF5A5F;        /* Coral Red (Primary call-to-action & brand identity) */
-  --brand-primary-hover: #E94B50;
-  --brand-primary-active: #D93B40;
-  --brand-primary-subtle: #FFF4EE; /* Soft Warm Cream */
+  /* Primary & Attention-Calling CTA brand tokens */
+  --brand-navy: #0B1126;           /* Deep Midnight Navy */
+  --brand-primary: #2457FF;        /* Official Royal Blue (Brand identity & navigation) */
+  --brand-primary-hover: #1A47E5;
+  --brand-primary-active: #1438B8;
+  --brand-primary-subtle: #EEF3FF;
 
-  --brand-secondary: #FF8A3D;      /* Vibrant Orange (Discovery highlights & promotional accents) */
-  --brand-secondary-hover: #F2762A;
-  --brand-secondary-active: #E06518;
-  --brand-secondary-subtle: #FFF0E6;
+  --brand-cta: #FF6B2B;            /* Attention-Calling Orange (Primary CTAs & action buttons) */
+  --brand-cta-hover: #EA581A;
+  --brand-cta-active: #D4480E;
+  --brand-cta-subtle: #FFF1EA;
 
-  --brand-accent: #FF8A3D;
-  --brand-accent-hover: #F2762A;
-  --brand-accent-active: #E06518;
-  --brand-accent-subtle: #FFF0E6;
+  --brand-secondary: #FF6B2B;      /* Vibrant Orange */
+  --brand-secondary-hover: #EA581A;
+  --brand-secondary-active: #D4480E;
+  --brand-secondary-subtle: #FFF1EA;
+
+  --brand-accent: #FF6B2B;
+  --brand-accent-hover: #EA581A;
+  --brand-accent-active: #D4480E;
+  --brand-accent-subtle: #FFF1EA;
 
   /* Surface & Canvas Tokens */
-  --surface-page: #FAFAF9;         /* Subtle neutral page background */
-  --surface-card: #FFFFFF;         /* White card surfaces */
-  --surface-soft: #FFF4EE;         /* Warm cream soft surface */
+  --surface-page: #F6F8FC;
+  --surface-card: #FFFFFF;
+  --surface-soft: #EEF3FF;
   --surface-elevated: #FFFFFF;
-  --surface-dark: #292524;         /* Charcoal dark surface */
+  --surface-dark: #0B1126;
   --brand-white: #FFFFFF;
 
   /* Border Tokens */
-  --border-subtle: #E7E5E4;        /* Light border */
-  --border-focus: #FF5A5F;
+  --border-subtle: #E2E8F0;
+  --border-focus: #2457FF;
   --border-dark: rgba(255, 255, 255, 0.14);
 
   /* Typography Colors */
-  --text-primary: #292524;         /* Primary text */
-  --text-secondary: #57534E;       /* Secondary text */
-  --text-muted: #78716C;           /* Muted text */
+  --text-primary: #0B1126;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
   --text-inverse: #FFFFFF;
-  --text-coral: #FF5A5F;
-  --text-orange: #FF8A3D;
+  --text-blue: #2457FF;
+  --text-orange: #FF6B2B;
 
   /* Subtle background aliases */
-  --subtle-cream: #FFF4EE;
-  --subtle-orange: #FFF0E6;
-  --subtle-blue: #EFF6FF;
+  --subtle-cream: #FFF1EA;
+  --subtle-orange: #FFF1EA;
+  --subtle-blue: #EEF3FF;
 
   /* Semantic Status Tokens */
-  --state-success: #16A34A;        /* Readable Forest Green */
+  --state-success: #16A34A;
   --state-success-light: #ECFDF5;
-  --state-error: #DC2626;          /* Readable Coral-Red Error */
+  --state-error: #DC2626;
   --state-error-light: #FEF2F2;
-  --state-warning: #D97706;        /* Accessible Amber */
+  --state-warning: #D97706;
   --state-warning-light: #FFFBEB;
-  --state-info: #2563EB;           /* Accessible Blue */
-  --state-info-light: #EFF6FF;
+  --state-info: #2457FF;
+  --state-info-light: #EEF3FF;
 
-  /* Legacy aliases mapped to new brand identity */
-  --tm-blue: #FF5A5F;
-  --tm-blue-hover: #E94B50;
-  --tm-blue-active: #D93B40;
-  --tm-blue-light: #FFF4EE;
-  --tm-blue-subtle: #FAFAF9;
+  /* Legacy aliases mapped to official brand identity */
+  --tm-blue: #2457FF;
+  --tm-blue-hover: #1A47E5;
+  --tm-blue-active: #1438B8;
+  --tm-blue-light: #EEF3FF;
+  --tm-blue-subtle: #F6F8FC;
 
-  --tm-dark: #292524;
-  --tm-dark-secondary: #57534E;
-  --tm-text-secondary: #57534E;
-  --tm-text-muted: #78716C;
+  --tm-dark: #0B1126;
+  --tm-dark-secondary: #475569;
+  --tm-text-secondary: #475569;
+  --tm-text-muted: #64748B;
   --tm-white: #FFFFFF;
-  --tm-bg: #FAFAF9;
+  --tm-bg: #F6F8FC;
   --tm-bg-alt: #FFFFFF;
   --tm-card-bg: #FFFFFF;
-  --tm-border: #E7E5E4;
-  --tm-border-light: #F5F5F4;
-  --tm-border-focus: #FF5A5F;
+  --tm-border: #E2E8F0;
+  --tm-border-light: #F1F5F9;
+  --tm-border-focus: #2457FF;
 
   --tm-success: #16A34A;
   --tm-success-light: #ECFDF5;
@@ -96,16 +104,16 @@
   --tm-warning-light: #FFFBEB;
   --tm-error: #DC2626;
   --tm-error-light: #FEF2F2;
-  --tm-info: #2563EB;
-  --tm-info-light: #EFF6FF;
+  --tm-info: #2457FF;
+  --tm-info-light: #EEF3FF;
 
   /* Shadows */
-  --tm-shadow-sm: 0 1px 2px rgba(41, 37, 36, 0.05);
-  --tm-shadow-md: 0 4px 14px rgba(255, 90, 95, 0.08);
-  --tm-shadow-lg: 0 12px 36px rgba(41, 37, 36, 0.08);
-  --tm-shadow-card: 0 2px 12px rgba(41, 37, 36, 0.04);
-  --tm-shadow-ticket: 0 4px 20px rgba(41, 37, 36, 0.06);
-  --shadow-card: 0 2px 12px rgba(41, 37, 36, 0.04);
+  --tm-shadow-sm: 0 1px 2px rgba(11, 17, 38, 0.05);
+  --tm-shadow-md: 0 4px 14px rgba(36, 87, 255, 0.09);
+  --tm-shadow-lg: 0 12px 36px rgba(11, 17, 38, 0.09);
+  --tm-shadow-card: 0 2px 12px rgba(11, 17, 38, 0.04);
+  --tm-shadow-ticket: 0 4px 20px rgba(11, 17, 38, 0.06);
+  --shadow-card: 0 2px 12px rgba(11, 17, 38, 0.04);
 
   /* Radii */
   --radius-xs: 4px;
@@ -240,36 +248,36 @@ a:hover {
   }
 }
 
-/* ===== Button System ===== */
+/* ===== Button System (Attention-Calling Orange CTAs) ===== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: var(--brand-primary);
+  background-color: var(--brand-cta, #FF6B2B);
   color: #FFFFFF;
-  border: 1px solid var(--brand-primary);
+  border: 1px solid var(--brand-cta, #FF6B2B);
   border-radius: var(--radius-sm);
   padding: 12px 22px;
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
   line-height: 1.2;
-  box-shadow: 0 4px 14px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 4px 14px rgba(255, 107, 43, 0.30);
   text-decoration: none !important;
   touch-action: manipulation;
 }
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--brand-primary-hover);
-  border-color: var(--brand-primary-hover);
+  background-color: var(--brand-cta-hover, #EA581A);
+  border-color: var(--brand-cta-hover, #EA581A);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(255, 90, 95, 0.36);
+  box-shadow: 0 6px 20px rgba(255, 107, 43, 0.38);
   transform: translateY(-1px);
 }
 .btn-primary:active:not(:disabled) {
-  background-color: var(--brand-primary-active);
+  background-color: var(--brand-cta-active, #D4480E);
   transform: translateY(0);
 }
 .btn-primary:disabled {
@@ -278,33 +286,33 @@ a:hover {
   box-shadow: none;
 }
 
-/* Accent Button (Vibrant Orange for high-priority secondary action / highlights) */
+/* Accent Button (Attention-Calling Orange CTA) */
 .btn-accent {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: var(--brand-secondary);
+  background-color: var(--brand-cta, #FF6B2B);
   color: #FFFFFF;
   border: none;
   border-radius: var(--radius-sm);
   padding: 12px 22px;
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
   font-family: inherit;
-  box-shadow: 0 4px 14px rgba(255, 138, 61, 0.28);
+  box-shadow: 0 4px 14px rgba(255, 107, 43, 0.30);
   text-decoration: none !important;
   touch-action: manipulation;
 }
 .btn-accent:hover:not(:disabled) {
-  background-color: var(--brand-secondary-hover);
-  box-shadow: 0 6px 18px rgba(255, 138, 61, 0.36);
+  background-color: var(--brand-cta-hover, #EA581A);
+  box-shadow: 0 6px 20px rgba(255, 107, 43, 0.38);
   transform: translateY(-1px);
 }
 .btn-accent:active:not(:disabled) {
-  background-color: var(--brand-secondary-active);
+  background-color: var(--brand-cta-active, #D4480E);
   transform: translateY(0);
 }
 
@@ -327,10 +335,10 @@ a:hover {
 }
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-surface-soft);
-  border-color: #D6D3D1;
+  border-color: #CBD5E1;
 }
 .btn-secondary:active:not(:disabled) {
-  background-color: #F5F5F4;
+  background-color: #E2E8F0;
 }
 .btn-secondary:disabled {
   opacity: 0.5;
@@ -382,7 +390,7 @@ a:hover {
   text-decoration: none !important;
 }
 .btn-ghost:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(11, 17, 38, 0.05);
   color: var(--tm-dark);
 }
 
@@ -405,7 +413,7 @@ a:hover {
 }
 .input:focus {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.18);
+  box-shadow: 0 0 0 3px rgba(36, 87, 255, 0.16);
 }
 .input:disabled {
   background-color: #F8F8F8;

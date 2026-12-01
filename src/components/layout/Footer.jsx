@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer
       style={{
-        backgroundColor: '#111827',
+        backgroundColor: '#0B1126',
         color: '#FFFFFF',
         marginTop: 'auto',
         borderTop: '1px solid rgba(255, 255, 255, 0.1)',
@@ -33,7 +33,7 @@ export default function Footer() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(255, 90, 95, 0.15)',
+                backgroundColor: 'rgba(36, 87, 255, 0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -217,7 +217,7 @@ export default function Footer() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <TickzaLogo color="var(--color-primary, #FF5A5F)" height={22} />
+            <TickzaLogo variant="dark" height={24} />
             <span style={{ color: '#94A3B8' }}>© 2026 Tickza. All rights reserved.</span>
           </div>
 

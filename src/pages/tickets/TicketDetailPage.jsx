@@ -6,6 +6,7 @@ import StatusBadge from '../../components/ui/StatusBadge.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../components/ui/Toast.jsx';
 import api from '../../lib/axios.js';
+import { resolveEventCoverImage, handleImageFallback } from '../../lib/imageHelper.js';
 import {
   ChevronLeft,
   Calendar,
@@ -145,10 +146,7 @@ export default function TicketDetailPage() {
   const canTransfer = ticket.status === 'SOLD' && ticket.transferable && isApproved;
   const canResell = ticket.status === 'SOLD' && ticket.resellable && isApproved;
 
-  const imageUrl =
-    event.coverImage?.url ||
-    event.bannerImage ||
-    'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80';
+  const imageUrl = resolveEventCoverImage(event);
 
   return (
     <AppLayout>
