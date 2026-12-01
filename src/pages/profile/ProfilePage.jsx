@@ -153,14 +153,14 @@ export default function ProfilePage() {
         <div style={{ padding: '0 16px' }}>
 
           {/* Stats row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px', marginBottom: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(92px, 1fr))', gap: '10px', marginBottom: '16px' }}>
             {[
               { label: 'Tickets', value: ticketCount },
               { label: 'Events', value: eventCount },
               { label: 'Balance', value: `₦${(user?.balance || 0).toLocaleString()}` },
             ].map(({ label, value }) => (
-              <div key={label} style={{ background: '#FFFFFF', border: '1px solid #E5E5E5', borderRadius: '8px', padding: '14px 12px', textAlign: 'center' }}>
-                <p style={{ color: '#1F1F1F', fontWeight: 800, fontSize: '18px', margin: '0 0 2px' }}>{value}</p>
+              <div key={label} style={{ background: '#FFFFFF', border: '1px solid #E5E5E5', borderRadius: '8px', padding: '14px 10px', textAlign: 'center', minWidth: 0 }}>
+                <p style={{ color: '#1F1F1F', fontWeight: 800, fontSize: 'clamp(15px, 4vw, 18px)', margin: '0 0 2px', overflowWrap: 'anywhere' }}>{value}</p>
                 <p style={{ color: '#6B6B6B', fontSize: '11px', margin: 0, fontWeight: 500 }}>{label}</p>
               </div>
             ))}

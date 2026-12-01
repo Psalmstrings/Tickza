@@ -467,7 +467,7 @@ export default function ExplorePage() {
 
         {/* Results Grid */}
         {loading ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <EventCardSkeleton key={n} />
             ))}
@@ -510,7 +510,7 @@ export default function ExplorePage() {
             </button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
             {events.map((ev) => (
               <EventCard key={ev._id || ev.id} event={ev} />
             ))}

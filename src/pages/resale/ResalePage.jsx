@@ -163,7 +163,7 @@ export default function ResalePage() {
                     gap: '20px',
                   }}
                 >
-                  <div style={{ flex: 1, minWidth: '260px' }}>
+                  <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                       <span style={{ backgroundColor: 'rgba(57, 124, 128, 0.1)', color: 'var(--brand-primary, #2457FF)', fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>
                         Fan Resale

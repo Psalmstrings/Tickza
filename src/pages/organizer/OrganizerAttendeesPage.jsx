@@ -223,7 +223,7 @@ export default function OrganizerAttendeesPage() {
 
       {/* Filter Row */}
       <div style={{ display: 'flex', gap: 12, marginBottom: 20, flexWrap: 'wrap', alignItems: 'center' }}>
-        <div style={{ position: 'relative', flex: 1, minWidth: 220 }}>
+        <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 0 }}>
           <Search size={14} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
           <input
             className="org-input"
@@ -237,7 +237,7 @@ export default function OrganizerAttendeesPage() {
         {/* Event Filter */}
         <select
           className="org-select"
-          style={{ width: 180 }}
+          style={{ width: 'min(100%, 180px)', flex: '0 1 180px' }}
           value={eventFilter}
           onChange={(e) => setEventFilter(e.target.value)}
         >

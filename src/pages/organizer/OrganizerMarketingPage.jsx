@@ -89,9 +89,9 @@ export default function OrganizerMarketingPage() {
       </div>
 
       {/* Grid: Share Tools Left, Visual Card Preview Right */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 24 }}>
+      <div className="org-split-grid">
         {/* Left Column: Promotion Links */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
           {/* Quick Direct Link */}
           <div className="org-card" style={{ padding: 20 }}>
             <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 10px', color: '#0B1026' }}>
@@ -101,12 +101,12 @@ export default function OrganizerMarketingPage() {
               Direct link to this event's checkout page for attendees.
             </p>
 
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <input
                 className="org-input"
                 readOnly
                 value={eventUrl}
-                style={{ background: '#F8FAFC', color: '#0B1026', fontFamily: 'monospace', fontSize: 13 }}
+                style={{ background: '#F8FAFC', color: '#0B1026', fontFamily: 'monospace', fontSize: 13, flex: '1 1 200px' }}
               />
               <button
                 onClick={() => handleCopy(eventUrl)}
@@ -125,7 +125,7 @@ export default function OrganizerMarketingPage() {
               1-Click Social Sharing
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+            <div className="org-grid-3" style={{ gap: 12 }}>
               <button
                 onClick={handleShareWhatsApp}
                 className="org-btn org-btn-secondary"

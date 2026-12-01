@@ -294,7 +294,7 @@ export default function OrganizerCheckInPage() {
           {/* Event Dropdown */}
           <select
             className="org-select"
-            style={{ minWidth: 200, height: 40, fontSize: 13, fontWeight: 600 }}
+            style={{ minWidth: 'min(100%, 200px)', height: 40, fontSize: 13, fontWeight: 600 }}
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
           >

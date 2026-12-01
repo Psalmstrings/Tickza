@@ -559,3 +559,30 @@ select.input {
   -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-md);
 }
+
+/* Global Mobile Overflow & Form Input Safety */
+img, video, canvas {
+  max-width: 100%;
+}
+
+input, select, textarea {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tm-grid-2 > * {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .tm-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

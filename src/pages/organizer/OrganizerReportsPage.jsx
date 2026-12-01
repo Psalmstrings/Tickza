@@ -152,7 +152,7 @@ export default function OrganizerReportsPage() {
               1. Sales & Revenue Breakdown
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 16 }}>
+            <div className="org-grid-4" style={{ marginBottom: 16 }}>
               <div style={{ background: '#F8FAFC', padding: 16, borderRadius: 8, border: '1px solid #E2E8F0' }}>
                 <div style={{ fontSize: 11.5, color: '#94A3B8', fontWeight: 600, textTransform: 'uppercase' }}>Gross Revenue</div>
                 <div style={{ fontSize: 18, fontWeight: 800, color: '#0B1026', marginTop: 4 }}>
@@ -189,7 +189,7 @@ export default function OrganizerReportsPage() {
               2. Venue Gate Attendance Audit
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+            <div className="org-grid-3">
               <div style={{ background: '#ECFDF5', padding: 16, borderRadius: 8, border: '1px solid #A7F3D0' }}>
                 <div style={{ fontSize: 11.5, color: '#047857', fontWeight: 700, textTransform: 'uppercase' }}>Verified Checked In</div>
                 <div style={{ fontSize: 22, fontWeight: 800, color: '#047857', marginTop: 4 }}>

@@ -213,7 +213,7 @@ export default function OrganizerEditEventPage() {
           <p className="org-page-subtitle">Update venue, schedules, cover artwork, and publication visibility.</p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="org-header-actions">
           <a
             href={`/events/${id}`}
             target="_blank"
@@ -253,9 +253,9 @@ export default function OrganizerEditEventPage() {
 
       {/* Form Container */}
       <form onSubmit={handleSubmit}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 24 }}>
+        <div className="org-split-grid">
           {/* Left Column: Core Event Information */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
             {/* Basic Info Card */}
             <div className="org-card" style={{ padding: 22 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 16px', color: '#0B1026' }}>
@@ -315,7 +315,7 @@ export default function OrganizerEditEventPage() {
 
             {/* Admission Type & Registration Settings */}
             <div className="org-card" style={{ padding: 22 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
                 <div>
                   <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0, color: '#0B1026' }}>
                     Admission Type & Registration
@@ -480,7 +480,7 @@ export default function OrganizerEditEventPage() {
           </div>
 
           {/* Right Column: Image Artwork & Quick Navigation */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
             {/* Cover Image Replacement */}
             <div className="org-card" style={{ padding: 22 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 14px', color: '#0B1026' }}>
@@ -568,11 +568,11 @@ export default function OrganizerEditEventPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <button
                 type="submit"
-                disabled={saving}
+                disabled={saving || uploadingImage}
                 className="org-btn org-btn-primary"
                 style={{ height: 44, fontSize: 14 }}
               >
-                <Save size={15} /> {saving ? 'Saving Changes…' : 'Save Changes'}
+                <Save size={15} /> {saving ? 'Saving Changes…' : uploadingImage ? 'Uploading Image…' : 'Save Changes'}
               </button>
             </div>
           </div>

@@ -716,7 +716,7 @@ export default function ForYouPage() {
               Select an amount to fund your instant ticket checkout wallet.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginBottom: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(84px, 1fr))', gap: '8px', marginBottom: '16px' }}>
               {['25', '50', '100', '250'].map((amt) => (
                 <button
                   key={amt}

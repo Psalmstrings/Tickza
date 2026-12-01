@@ -176,7 +176,7 @@ export default function OrganizerPromosPage() {
 
       {/* Promos Grid */}
       {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
           {[1, 2, 3].map((i) => (
             <div key={i} className="org-skeleton" style={{ height: 180, borderRadius: 12 }} />
           ))}
@@ -199,7 +199,7 @@ export default function OrganizerPromosPage() {
           </div>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
           {promos.map((p) => {
             const isPct = p.discountType === 'PERCENTAGE';
             const valueLabel = isPct ? `${p.discountValue}% OFF` : `₦${p.discountValue.toLocaleString()} OFF`;

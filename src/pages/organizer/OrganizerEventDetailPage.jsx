@@ -96,7 +96,7 @@ export default function OrganizerEventDetailPage() {
             />
           </div>
 
-          <div style={{ flex: 1, minWidth: 260 }}>
+          <div style={{ flex: 1, minWidth: 'min(100%, 240px)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
               <span className={`org-badge ${event.status === 'PUBLISHED' ? 'org-badge-success' : 'org-badge-neutral'}`}>
                 {event.status}
@@ -265,7 +265,7 @@ export default function OrganizerEventDetailPage() {
       {/* Tab: Tickets */}
       {activeTab === 'tickets' && (
         <div className="org-card" style={{ padding: 24 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
             <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: '#0B1026' }}>
               Event Ticket Tiers
             </h3>
@@ -274,7 +274,7 @@ export default function OrganizerEventDetailPage() {
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 14 }}>
             {ticketTypes.map(tt => (
               <div key={tt._id} style={{ background: '#F8FAFC', borderRadius: 8, padding: 16, border: '1px solid #E2E8F0' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -294,7 +294,7 @@ export default function OrganizerEventDetailPage() {
 
       {/* Tab: Event Actions / Quicklinks */}
       {activeTab === 'quicklinks' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 16 }}>
           {[
             { title: 'Door Check-in Gate', desc: 'Scan and validate attendee entry via QR.', icon: QrCode, link: `/organizer/checkin?event=${event._id}` },
             { title: 'Promo Codes', desc: 'Create coupon discounts for this event.', icon: Tag, link: `/organizer/promos` },

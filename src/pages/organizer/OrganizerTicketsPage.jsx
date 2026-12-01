@@ -314,10 +314,10 @@ export default function OrganizerTicketsPage() {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="org-header-actions">
           <select
             className="org-select"
-            style={{ minWidth: 220 }}
+            style={{ minWidth: 'min(100%, 220px)' }}
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
           >
@@ -641,16 +641,7 @@ export default function OrganizerTicketsPage() {
 
             {/* Modal Body - Two Columns (Form + Live Customer Preview) */}
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div
-                className="org-modal-body"
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1.4fr) minmax(320px, 1fr)',
-                  gap: 24,
-                  overflowY: 'auto',
-                  padding: 24,
-                }}
-              >
+              <div className="org-modal-body org-modal-split-grid">
                 {/* Left Column: Form Fields */}
                 <div>
                   {errorMsg && (
@@ -671,11 +662,11 @@ export default function OrganizerTicketsPage() {
 
                   {/* 1. Ticket Format Selection */}
                   <div style={{ marginBottom: 18 }}>
-                    <label className="org-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <label className="org-label" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
                       <span>Ticket Format *</span>
                       <span style={{ fontSize: 11, color: '#64748B', fontWeight: 500 }}>Select admission style</span>
                     </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <div className="org-grid-2" style={{ gap: 8 }}>
                       {TICKET_FORMATS.map((fmt) => (
                         <div
                           key={fmt.id}

@@ -257,7 +257,7 @@ export default function AdminStatsPage() {
                       onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#F9FAFB')}
                       onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                     >
-                      <div style={{ flex: 1, minWidth: '260px' }}>
+                      <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                           <span style={{ fontSize: '15px', fontWeight: 700, color: '#111827' }}>
                             {applicantName}

@@ -161,7 +161,7 @@ export default function MyEventsPage() {
                     gap: '18px',
                   }}
                 >
-                  <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flex: 1, minWidth: '280px' }}>
+                  <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flex: 1, minWidth: 'min(100%, 220px)' }}>
                     <img
                       src={imageUrl}
                       onError={handleImageFallback}

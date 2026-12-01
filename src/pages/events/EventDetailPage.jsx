@@ -1194,7 +1194,7 @@ export default function EventDetailPage() {
                 </div>
 
                 <form onSubmit={handleConfirmFreeRegistration} style={{ padding: '20px 24px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '12px', marginBottom: '14px' }}>
                     <div>
                       <label className="input-label">First Name *</label>
                       <input

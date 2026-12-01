@@ -724,7 +724,7 @@ export default function OrganizerPayoutsPage() {
             <h3 className="org-card-title">Auditable Double-Entry Ledger</h3>
 
             <div className="org-ledger-filters">
-              <div style={{ position: 'relative', minWidth: 200, flex: 1 }}>
+              <div style={{ position: 'relative', minWidth: 0, flex: '1 1 180px' }}>
                 <Search size={14} style={{ position: 'absolute', left: 10, top: 11, color: '#94A3B8' }} />
                 <input
                   type="text"

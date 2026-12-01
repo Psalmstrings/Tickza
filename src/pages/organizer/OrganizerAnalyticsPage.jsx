@@ -216,7 +216,7 @@ export default function OrganizerAnalyticsPage() {
       </div>
 
       {/* Grid: Sales Conversion Funnel & Tier Breakdown */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div className="org-grid-2" style={{ gap: 24 }}>
         {/* Visual Sales Funnel */}
         <div className="org-card" style={{ padding: 20 }}>
           <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 16px', color: '#0B1026' }}>

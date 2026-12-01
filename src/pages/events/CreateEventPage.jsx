@@ -461,7 +461,7 @@ export default function CreateEventPage() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '16px', marginBottom: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '16px', marginBottom: '20px' }}>
                 <div>
                   <label className="input-label">Address / City</label>
                   <input
@@ -947,7 +947,7 @@ export default function CreateEventPage() {
           )}
 
           {/* Navigation Control Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '28px', paddingTop: '20px', borderTop: '1px solid #E5E5E5' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginTop: '28px', paddingTop: '20px', borderTop: '1px solid #E5E5E5' }}>
             {currentStep > 0 ? (
               <button type="button" onClick={handleBack} className="btn-secondary" style={{ padding: '10px 20px' }}>
                 <ChevronLeft size={16} /> Back
@@ -961,7 +961,7 @@ export default function CreateEventPage() {
                 Next Step <ChevronRight size={16} />
               </button>
             ) : (
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                 <button
                   type="button"
                   disabled={submitting}
