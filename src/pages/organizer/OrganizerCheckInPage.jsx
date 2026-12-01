@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../components/ui/Toast.jsx';
 import CameraQRScanner from '../../components/scan/CameraQRScanner.jsx';
+import { parseScannedQR, formatScannedDisplayValue } from '../../lib/qrHelper.js';
 
 export default function OrganizerCheckInPage() {
   const toast = useToast();
@@ -142,11 +143,13 @@ export default function OrganizerCheckInPage() {
     setScanResult(null);
 
     try {
+      const parsed = parseScannedQR(raw);
       const { data } = await api.post('/tickets/checkin/scan', {
         qrToken: raw,
-        ticketId: raw,
-        ticketNumber: raw,
-        token: raw,
+        ticketId: parsed.ticketRef || raw,
+        ticketNumber: parsed.ticketRef || raw,
+        token: parsed.qrToken || raw,
+        t: parsed.qrToken || undefined,
         eventId: selectedEventId || undefined,
       });
 
@@ -214,7 +217,7 @@ export default function OrganizerCheckInPage() {
     if (!validatingRef.current && decodedText) {
       // In mobile gate scanning, switch to scanner tab if not already active
       setActiveTab('scanner');
-      setQrInput(decodedText);
+      setQrInput(formatScannedDisplayValue(decodedText));
       executeValidate(decodedText);
     }
   };

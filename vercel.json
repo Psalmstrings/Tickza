@@ -1,4 +1,32 @@
 {
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/events/:id",
@@ -23,7 +51,7 @@
       "destination": "/api/og?type=ticket&id=:id"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|assets/|icons/|manifest\\.webmanifest|sw\\.js|favicon\\.ico|tickza-official-logo\\.jpg).*)",
       "destination": "/index.html"
     }
   ]

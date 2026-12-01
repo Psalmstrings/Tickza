@@ -1136,9 +1136,9 @@ export default function EventDetailPage() {
                     Ref: {freeRegistrationComplete.pass?.registrationRef || freeRegistrationComplete.ticket?.registrationRef || freeRegistrationComplete.ticket?.ticketNumber || 'TICKZA-FREE'}
                   </p>
 
-                  {freeRegistrationComplete.pass?.qrCodeDataUrl ? (
+                  {(freeRegistrationComplete.pass?.qrCodeDataUrl || freeRegistrationComplete.ticket?.qrCodeImage) ? (
                     <img
-                      src={freeRegistrationComplete.pass.qrCodeDataUrl}
+                      src={freeRegistrationComplete.pass?.qrCodeDataUrl || freeRegistrationComplete.ticket?.qrCodeImage}
                       alt="Tickza Verified QR Code"
                       style={{
                         width: '160px',

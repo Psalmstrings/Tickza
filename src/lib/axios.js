@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getSafeRedirectPath, buildRedirectQuery } from './redirectHelper.js';
 
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5090/api' ;
 const api = axios.create({
@@ -19,8 +20,11 @@ api.interceptors.response.use(
   err => {
     if (err.response?.status === 401) {
       localStorage.removeItem('tickapp_token');
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
+      const lowerPath = window.location.pathname.toLowerCase();
+      if (lowerPath !== '/login' && lowerPath !== '/register' && lowerPath !== '/verify-email') {
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        const safeRedirect = getSafeRedirectPath(currentUrl, '');
+        window.location.href = `/login${buildRedirectQuery(safeRedirect)}`;
       }
     }
     return Promise.reject(err);

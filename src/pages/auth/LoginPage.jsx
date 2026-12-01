@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, X, CheckCircle, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import TickzaLogo from '../../components/ui/TickzaLogo.jsx';
 import api from '../../lib/axios.js';
+import { getSafeRedirectPath, appendRedirectToPath } from '../../lib/redirectHelper.js';
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTarget = getSafeRedirectPath(searchParams.get('redirect'), '/home');
   const [form, setForm] = useState({ email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,7 +33,7 @@ export default function LoginPage() {
     setEmailNotVerified(false);
     try {
       await login(form.email.trim(), form.password);
-      navigate('/home', { replace: true });
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
       if (err.response?.data?.code === 'EMAIL_NOT_VERIFIED') {
         setEmailNotVerified(true);
@@ -163,7 +166,7 @@ export default function LoginPage() {
               <div style={{ marginBottom: emailNotVerified ? '8px' : 0 }}>{error}</div>
               {emailNotVerified && (
                 <Link
-                  to={`/verify-email?email=${encodeURIComponent(unverifiedEmail || form.email)}`}
+                  to={appendRedirectToPath(`/verify-email?email=${encodeURIComponent(unverifiedEmail || form.email)}`, searchParams.get('redirect'))}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -374,7 +377,7 @@ export default function LoginPage() {
           >
             Don't have an account?{' '}
             <Link
-              to="/register"
+              to={appendRedirectToPath('/register', searchParams.get('redirect'))}
               style={{
                 color: 'var(--text-primary, #111827)',
                 fontWeight: 700,

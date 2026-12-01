@@ -4,6 +4,7 @@ import { ChevronLeft, QrCode, Check, X, AlertCircle, RotateCcw, ShieldCheck } fr
 import api from '../../lib/axios.js';
 import AppLayout from '../../components/layout/AppLayout.jsx';
 import CameraQRScanner from '../../components/scan/CameraQRScanner.jsx';
+import { parseScannedQR, formatScannedDisplayValue } from '../../lib/qrHelper.js';
 
 export default function QRScannerPage() {
   const navigate = useNavigate();
@@ -19,7 +20,12 @@ export default function QRScannerPage() {
     setResult(null);
 
     try {
-      const { data } = await api.post('/tickets/checkin/scan', { qrToken: token.trim() });
+      const parsed = parseScannedQR(token);
+      const { data } = await api.post('/tickets/checkin/scan', {
+        qrToken: token.trim(),
+        ticketId: parsed.ticketRef || undefined,
+        t: parsed.qrToken || undefined,
+      });
       setResult({
         status: 'VALID',
         ticket: data.data?.ticket,
@@ -46,7 +52,7 @@ export default function QRScannerPage() {
 
   const handleCameraScan = (decodedText) => {
     if (!validatingRef.current && decodedText) {
-      setQrInput(decodedText);
+      setQrInput(formatScannedDisplayValue(decodedText));
       executeValidation(decodedText);
     }
   };

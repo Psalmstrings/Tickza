@@ -25,6 +25,7 @@ import ResalePage from './pages/resale/ResalePage.jsx';
 import ProfilePage from './pages/profile/ProfilePage.jsx';
 import NotificationsPage from './pages/notifications/NotificationsPage.jsx';
 import QRScannerPage from './pages/scan/QRScannerPage.jsx';
+import CheckInVerifyPage from './pages/scan/CheckInVerifyPage.jsx';
 
 // Admin
 import AdminLayout from './pages/admin/AdminLayout.jsx';
@@ -95,6 +96,8 @@ export default function App() {
                 <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
                 <Route path="/notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
                 <Route path="/scan" element={<ProtectedRoute><QRScannerPage /></ProtectedRoute>} />
+                <Route path="/check-in/verify/:ticketId" element={<CheckInVerifyPage />} />
+                <Route path="/checkin/verify/:ticketId" element={<CheckInVerifyPage />} />
 
                 {/* Organizer Command Center */}
                 <Route path="/organizer" element={<ProtectedRoute requireApproved><OrganizerLayout /></ProtectedRoute>}>

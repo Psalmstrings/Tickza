@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { User, Mail, Phone, Lock, Eye, EyeOff, CheckCircle, ArrowLeft, ShieldCheck, Sparkles, FileText } from 'lucide-react';
 import api from '../../lib/axios.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import TickzaLogo from '../../components/ui/TickzaLogo.jsx';
 import TermsModal from '../../components/auth/TermsModal.jsx';
+import { getSafeRedirectPath, appendRedirectToPath } from '../../lib/redirectHelper.js';
 
 function Field({ label, icon, type = 'text', value, onChange, placeholder, required = true }) {
   return (
@@ -72,6 +73,8 @@ function Field({ label, icon, type = 'text', value, onChange, placeholder, requi
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTarget = getSafeRedirectPath(searchParams.get('redirect'), '');
   const { register } = useAuth();
   const [form, setForm] = useState({
     firstName: '',
@@ -113,7 +116,11 @@ export default function RegisterPage() {
     setError('');
     try {
       await register({ ...form, acceptedTerms: true });
-      navigate(`/verify-email?email=${encodeURIComponent(form.email.trim())}`, { replace: true });
+      const verifyUrl = appendRedirectToPath(
+        `/verify-email?email=${encodeURIComponent(form.email.trim())}`,
+        redirectTarget
+      );
+      navigate(verifyUrl, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
@@ -613,7 +620,7 @@ export default function RegisterPage() {
           >
             Already have an account?{' '}
             <Link
-              to="/login"
+              to={appendRedirectToPath('/login', redirectTarget)}
               style={{
                 color: 'var(--text-primary, #111827)',
                 fontWeight: 700,

@@ -4,6 +4,7 @@ import { Mail, CheckCircle2, ArrowRight, RefreshCw, AlertCircle, ArrowLeft, Shie
 import api from '../../lib/axios.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import TickzaLogo from '../../components/ui/TickzaLogo.jsx';
+import { getSafeRedirectPath } from '../../lib/redirectHelper.js';
 
 export default function VerifyEmailPage() {
   const [searchParams] = useSearchParams();
@@ -12,6 +13,7 @@ export default function VerifyEmailPage() {
 
   const urlEmail = searchParams.get('email') || '';
   const urlCode = searchParams.get('code') || '';
+  const redirectTarget = getSafeRedirectPath(searchParams.get('redirect'), '/home');
 
   const [email, setEmail] = useState(urlEmail);
   const [code, setCode] = useState(urlCode);
@@ -70,7 +72,7 @@ export default function VerifyEmailPage() {
 
       setSuccess(true);
       setTimeout(() => {
-        navigate('/home', { replace: true });
+        navigate(redirectTarget, { replace: true });
       }, 2500);
     } catch (err) {
       setError(
